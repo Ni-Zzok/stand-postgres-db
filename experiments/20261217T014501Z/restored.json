@@ -1,0 +1,48 @@
+{
+  "leader": "pg2",
+  "members": [
+    {
+      "Cluster": "psis-lab1",
+      "Member": "pg1",
+      "Host": "pg1",
+      "Role": "Replica",
+      "State": "streaming",
+      "TL": 10,
+      "Lag in MB": 0
+    },
+    {
+      "Cluster": "psis-lab1",
+      "Member": "pg2",
+      "Host": "pg2",
+      "Role": "Leader",
+      "State": "running",
+      "TL": 10
+    },
+    {
+      "Cluster": "psis-lab1",
+      "Member": "pg3",
+      "Host": "pg3",
+      "Role": "Replica",
+      "State": "streaming",
+      "TL": 10,
+      "Lag in MB": 0
+    }
+  ],
+  "configuration": "loop_wait: 5\nmaximum_lag_on_failover: 1048576\npostgresql:\n  parameters:\n    password_encryption: scram-sha-256\n    wal_log_hints: 'on'\n  pg_hba:\n  - local all all trust\n  - host replication replicator all scram-sha-256\n  - host all all all scram-sha-256\n  use_pg_rewind: true\n  use_slots: true\nretry_timeout: 5\nsynchronous_mode: false\nttl: 20",
+  "settings": "on||f",
+  "replication": [
+    "pg1|streaming|async",
+    "pg3|streaming|async"
+  ],
+  "sync_nodes": [],
+  "api_get_status": 200,
+  "api_post": {
+    "label": "experiment-20261217T014501Z-restoration",
+    "start_epoch": 1797472295.2390487,
+    "end_epoch": 1797472295.2528982,
+    "latency_ms": 13.849,
+    "http_status": 201,
+    "uuid": "48db941f-dbb1-4514-a6e3-372f4e7121a2",
+    "error": null
+  }
+}

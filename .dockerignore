@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!patroni.yml
+!schema.sql
+!bff/
+!bff/Dockerfile
+!bff/server.py
